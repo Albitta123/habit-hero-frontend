@@ -1,0 +1,214 @@
+/* Container and layout */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f7f5fb;
+}
+
+/* Dashboard header */
+.dashboard-header {
+  background: #6d176d !important;
+  color: #fff !important;
+  padding: 48px 0 !important;
+  text-align: center;
+}
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 3rem !important;
+  font-weight: 800;
+  color: #fff !important;
+}
+.dashboard-header .subtitle {
+  color: #fff !important;
+  font-size: 1.2rem;
+  margin-top: 8px;
+}
+
+/* Main dashboard area */
+.dashboard-main {
+  flex: 1;
+  padding-bottom: 40px;
+}
+
+/* Sidebar styles */
+.dashboard-sidebar-3d {
+  min-width: 220px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+}
+
+.sidebar-box-3d {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+  width: 160px;
+  margin-left: 16px;
+}
+
+.sidebar-align {
+  margin-top: 32px;
+  align-items: flex-start;
+}
+
+/* Sidebar buttons */
+.purple-btn {
+  background: #6d176d !important;
+  color: #fff !important;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(43, 11, 58, 0.12);
+  padding: 18px 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  width: 100%;
+  margin-bottom: 12px;
+  transition: background 0.18s, color 0.18s;
+  cursor: pointer;
+}
+.purple-btn:last-child {
+  margin-bottom: 0;
+}
+.purple-btn:hover,
+.purple-btn:focus {
+  background: #4f0e4f !important;
+  color: #fff !important;
+}
+
+/* Overview grid with larger boxes */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+/* Cards styling with 3D shadow and hover tilt */
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 32px 24px;
+  box-shadow:
+    0 8px 15px rgba(43, 11, 58, 0.1),
+    0 4px 6px rgba(43, 11, 58, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 180px;
+  will-change: transform;
+}
+
+/* 3D tilt effect on hover */
+.card:hover {
+  transform: perspective(600px) rotateX(5deg) rotateY(5deg) translateZ(8px);
+  box-shadow:
+    0 15px 30px rgba(43, 11, 58, 0.18),
+    0 8px 15px rgba(43, 11, 58, 0.12);
+}
+
+.card h2 {
+  margin: 0 0 12px 0;
+  color: #6d176d;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 1.1rem;
+  color: #4a3a57;
+  margin: 0;
+  flex-grow: 1;
+}
+
+/* Wide card (analytics) */
+.card.wide {
+  grid-column: span 2;
+  min-height: 220px;
+  padding: 40px 32px;
+}
+
+/* Buttons inside cards */
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #d1b3d1;
+  color: #6d176d;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  width: fit-content;
+  transition: background 0.3s ease, color 0.3s ease;
+  margin-top: 20px;
+  align-self: start;
+}
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background: #6d176d;
+  color: white;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 900px) {
+  .dashboard-sidebar-3d {
+    min-width: 100%;
+    padding: 20px 16px;
+    margin-bottom: 20px;
+    height: auto;
+    box-shadow: none;
+    background: transparent;
+    align-items: center;
+  }
+
+  .sidebar-box-3d {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .purple-btn {
+    font-size: 1rem;
+    padding: 14px 0;
+  }
+
+  .overview {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .card.wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 16px;
+    min-height: 160px;
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn-secondary {
+    font-size: 0.95rem;
+    padding: 10px 14px;
+  }
+}
+
